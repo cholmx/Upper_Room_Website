@@ -204,3 +204,18 @@ describe('isRecent', () => {
     expect(isRecent('', 7, now)).toBe(false);
   });
 });
+
+describe('uploadDateTime', () => {
+  it('gives the day a time and the Ohio offset, which changes with daylight time', async () => {
+    const { uploadDateTime } = await import('./utils');
+    expect(uploadDateTime({ date: '2026-11-22' })).toBe('2026-11-22T10:30:00-05:00');
+    expect(uploadDateTime({ date: '2026-07-12' })).toBe('2026-07-12T10:30:00-04:00');
+  });
+  it('falls back to when the message was created, and to nothing', async () => {
+    const { uploadDateTime } = await import('./utils');
+    expect(uploadDateTime({ date: '', created_at: '2026-11-20T15:00:00+00:00' })).toBe('2026-11-20T15:00:00.000Z');
+    expect(uploadDateTime({ date: '2026-02-31' })).toBeUndefined();
+    expect(uploadDateTime({})).toBeUndefined();
+    expect(uploadDateTime(null)).toBeUndefined();
+  });
+});

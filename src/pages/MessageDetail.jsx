@@ -5,7 +5,7 @@ import usePageMeta from '../hooks/usePageMeta';
 import useFetch from '../hooks/useFetch';
 import useJsonLd from '../hooks/useJsonLd';
 import { useSite } from '../settings';
-import { formatDate, isLive, messagePath, newestFirst, parseMessageId, safeUrl, seriesPath, slugify, ytEmbed, ytId, ytThumb } from '../utils';
+import { formatDate, isLive, messagePath, newestFirst, parseMessageId, safeUrl, seriesPath, slugify, uploadDateTime, ytEmbed, ytId, ytThumb } from '../utils';
 import { plainText } from '../lib/markdown';
 import RichText from '../components/RichText';
 import { parseCategories } from '../lib/categories';
@@ -75,7 +75,7 @@ export default function MessageDetail() {
     '@type': 'VideoObject',
     name: m.title,
     description: plainText(m.description) || m.title,
-    uploadDate: String(m.date || m.created_at || '').slice(0, 10) || undefined,
+    uploadDate: uploadDateTime(m),
     thumbnailUrl: ytThumb(vid),
     embedUrl: ytEmbed(video),
     publisher: { '@type': 'Organization', name: SITE.name },

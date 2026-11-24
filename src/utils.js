@@ -249,3 +249,21 @@ export function seriesTitleSize(name) {
   if (n <= 26) return 'text-xl md:text-2xl';
   return 'text-lg md:text-xl';
 }
+
+// When a message's video was uploaded, as a full date and time with a time zone, which is what search engines require
+// ("2026-11-01T10:30:00-05:00"). A message only has the day, so it is given the usual service time, 10:30am in Ohio,
+// with the offset for that day (Eastern time changes in the summer). Returns undefined when there is no usable date.
+export function uploadDateTime(message) {
+  const day = /^(\d{4})-(\d{2})-(\d{2})/.exec(String((message && message.date) || ''));
+  if (day) {
+    const probe = new Date(`${day[0]}T12:00:00Z`);
+    if (!Number.isNaN(probe.getTime()) && probe.toISOString().slice(0, 10) === day[0]) {
+      const name = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', timeZoneName: 'shortOffset' }).formatToParts(probe).find(p => p.type === 'timeZoneName')?.value || 'GMT-5';
+      const h = /GMT([+-])(\d{1,2})/.exec(name);
+      const offset = h ? `${h[1]}${h[2].padStart(2, '0')}:00` : '-05:00';
+      return `${day[0]}T10:30:00${offset}`;
+    }
+  }
+  const made = message && message.created_at ? new Date(message.created_at) : null;
+  return made && !Number.isNaN(made.getTime()) ? made.toISOString() : undefined;
+}
