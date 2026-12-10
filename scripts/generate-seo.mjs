@@ -19,8 +19,9 @@ const robots = [
   'Allow: /',
   'Disallow: /admin',
   'Disallow: /login',
+  'Disallow: /search',
   '',
-  ...AI_BOTS.flatMap(bot => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /admin', 'Disallow: /login', '']),
+  ...AI_BOTS.flatMap(bot => [`User-agent: ${bot}`, 'Allow: /', 'Disallow: /admin', 'Disallow: /login', 'Disallow: /search', '']),
   `Sitemap: ${SITE_URL}/sitemap.xml`,
   '',
 ].join('\n');

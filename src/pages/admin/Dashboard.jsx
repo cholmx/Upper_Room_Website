@@ -58,6 +58,8 @@ const TAB_CONFIGS = {
       { name: 'discussion_questions', label: 'Discussion questions', type: 'markdown' },
       { name: 'notes', label: 'Notes shown on the message page (transcripts do not go here. Use the private Transcript box below)', type: 'markdown' },
       { name: 'notes_url', label: 'Downloadable notes link (optional)', type: 'url' },
+      { name: 'key_points', label: 'Key takeaways (one per line, each starting with a dash. The AI writes these from the transcript. You can edit them)', type: 'textarea' },
+      { name: 'chapters', label: 'Video chapters (one per line, such as "0:00 Welcome" and "12:40 The turning point". Filled in from the YouTube description when it lists them)', type: 'textarea' },
       { name: 'video_url', label: 'YouTube URL', type: 'youtube' },
       { name: 'audio_url', label: 'Audio URL (optional)', type: 'url' },
       ...PUBLISH_FIELDS

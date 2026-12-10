@@ -1,4 +1,4 @@
-import { cleanSummary, stripSummaryLabel, messageHeadline, messageDescription, aboutMessage } from '../lib/messageSeo';
+import { cleanSummary, keyPointList, stripSummaryLabel, messageHeadline, messageDescription, aboutMessage } from '../lib/messageSeo';
 import useSermonPodcast from '../hooks/useSermonPodcast';
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -14,6 +14,8 @@ import LiteYouTube from '../components/LiteYouTube';
 import MessageCard from '../components/MessageCard';
 import { Btn, Section } from '../components/ui';
 import ShareButtons from '../components/ShareButtons';
+import WeeklySignup from '../components/WeeklySignup';
+import { parseChapters, formatStamp, chapterClips } from '../lib/chapters';
 import { Spinner, ErrorState, NotFound } from '../components/StateViews';
 
 export default function MessageDetail() {
@@ -54,6 +56,7 @@ export default function MessageDetail() {
   }, [m?.id, m?.series]);
 
   const [tab, setTab] = useState('');
+  const [seek, setSeek] = useState({ t: 0, n: 0 });
   const tabs = [
     m?.description && { id: 'summary', label: 'Summary', value: stripSummaryLabel(m.description) },
     m?.discussion_questions && { id: 'questions', label: 'Discussion questions', value: m.discussion_questions },
@@ -72,6 +75,8 @@ export default function MessageDetail() {
   const video = m?.video_url || m?.yt;
   const vid = ytId(video);
   const about = m ? messageDescription(m, SITE.name) : '';
+  const chapters = m ? parseChapters(m.chapters) : [];
+  const points = m ? keyPointList(m.key_points) : [];
   usePageMeta(m ? messageHeadline(m) : 'Message', about || 'A message from Upper Room Fellowship in Columbiana, Ohio.', { image: vid ? ytThumb(vid) : undefined, type: 'video.other' });
   useJsonLd(m && vid ? {
     '@context': 'https://schema.org',
@@ -82,6 +87,7 @@ export default function MessageDetail() {
     thumbnailUrl: ytThumb(vid),
     embedUrl: ytEmbed(video),
     publisher: { '@type': 'Organization', name: SITE.name },
+    ...(chapters.length > 1 ? { hasPart: chapterClips(chapters, `https://www.youtube.com/watch?v=${vid}`) } : {}),
   } : null);
 
   if (loading) return <Section><Spinner /></Section>;
@@ -110,7 +116,32 @@ export default function MessageDetail() {
           <div className="lg:col-span-2">
             {vid && (
               <div className="aspect-video rounded-[10px] overflow-hidden bg-[#1C2A2B]">
-                <LiteYouTube id={vid} title={m.title} />
+                <LiteYouTube id={vid} title={m.title} start={seek.t} seekKey={seek.n} />
+              </div>
+            )}
+            {chapters.length > 1 && vid && (
+              <div className="mt-6">
+                <h2 className="text-xl mb-2">Chapters</h2>
+                <ol className="grid sm:grid-cols-2 gap-x-6">
+                  {chapters.map(c => (
+                    <li key={c.start}>
+                      <button type="button" onClick={() => setSeek(prev => ({ t: c.start, n: prev.n + 1 }))} className="w-full text-left min-h-[44px] py-2 flex gap-3 hover:text-[#1C2A2B]">
+                        <span className="font-display font-bold tabular-nums text-[#C65D3B] shrink-0">{formatStamp(c.start)}</span>
+                        <span className="underline underline-offset-4 decoration-[#1C2A2B]/30">{c.title}<span className="sr-only">, play from {formatStamp(c.start)}</span></span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            {points.length > 0 && (
+              <div className="mt-10">
+                <h2 className="text-2xl md:text-3xl mb-4">Key takeaways</h2>
+                <ul className="space-y-3 max-w-[65ch]">
+                  {points.map(p => (
+                    <li key={p} className="flex gap-3 text-[1rem] leading-relaxed text-black"><span aria-hidden="true" className="mt-2.5 w-2 h-2 rounded-full bg-[#C65D3B] shrink-0" /><span>{p}</span></li>
+                  ))}
+                </ul>
               </div>
             )}
             {(audio || podcast.appleUrl || podcast.pageUrl) && (
@@ -189,6 +220,9 @@ export default function MessageDetail() {
           <div className="mt-8"><Btn to={seriesPath(m.series)} variant="green">See the whole series</Btn></div>
         </Section>
       )}
+      <Section tone="white">
+        <WeeklySignup variant="band" source="Message page" />
+      </Section>
       <Section tone="cream">
         <div className="max-w-3xl">
           <h2 className="text-3xl md:text-5xl mb-4">New here?</h2>

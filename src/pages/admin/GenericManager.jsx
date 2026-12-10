@@ -59,16 +59,18 @@ export default function GenericManager({ config }) {
     const aOut = a.status === 'success' ? String(a.data ?? '') : '!request_failed';
     const c = await backend.rpc('ai_review_message', { sermon_id: id, replace: true });
     const cOut = c.status === 'success' ? String(c.data ?? '') : '!request_failed';
+    const k = await backend.rpc('ai_key_points', { sermon_id: id, force: true });
+    const kOut = k.status === 'success' ? String(k.data ?? '') : '!request_failed';
     const fresh = await dataFetch(`read/${config.table}?id=${id}`);
     const row = fresh.status === 'success' ? (fresh.data || [])[0] : null;
     if (row) {
       // The new description and categories are already saved, so only they are treated as unchanged. Other edits stay marked as unsaved.
-      setFormData(prev => ({ ...prev, description: row.description ?? prev.description, topic: row.topic ?? prev.topic }));
-      setInitialJson(j => { try { const o = JSON.parse(j); o.description = row.description ?? o.description; o.topic = row.topic ?? o.topic; return JSON.stringify(o); } catch { return j; } });
+      setFormData(prev => ({ ...prev, description: row.description ?? prev.description, topic: row.topic ?? prev.topic, key_points: row.key_points ?? prev.key_points }));
+      setInitialJson(j => { try { const o = JSON.parse(j); o.description = row.description ?? o.description; o.topic = row.topic ?? o.topic; o.key_points = row.key_points ?? o.key_points; return JSON.stringify(o); } catch { return j; } });
       fetchItems();
     }
-    const problems = [aOut !== 'ok' ? `Description: ${why(aOut)}` : '', cOut[0] === '!' ? `Categories: ${why(cOut)}` : ''].filter(Boolean);
-    setAiNow(problems.length ? { error: `${problems.join(' ')}` } : { done: 'Done. The description and categories above now come from the transcript.' });
+    const problems = [aOut !== 'ok' ? `Description: ${why(aOut)}` : '', cOut[0] === '!' ? `Categories: ${why(cOut)}` : '', kOut !== 'ok' ? `Key takeaways: ${why(kOut)}` : ''].filter(Boolean);
+    setAiNow(problems.length ? { error: `${problems.join(' ')}` } : { done: 'Done. The description, categories and key takeaways above now come from the transcript.' });
   };
   const [initialJson, setInitialJson] = useState('');
   const [errors, setErrors] = useState({});
@@ -310,6 +312,7 @@ export default function GenericManager({ config }) {
         setSaveNote('Saved. The AI is reading the transcript to fill in the description and categories. This takes a few seconds.');
         await backend.rpc('ai_summarize_message', { sermon_id: id, force: false });
         await backend.rpc('ai_review_message', { sermon_id: id, replace: false });
+        await backend.rpc('ai_key_points', { sermon_id: id, force: false });
       }
       setSaving(false);
       setSaveNote('');

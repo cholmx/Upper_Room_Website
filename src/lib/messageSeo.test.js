@@ -62,3 +62,11 @@ describe('aboutSeries', () => {
     expect(t).toBe('The Pursuit series at URF in Columbiana, Ohio has 2 messages, given from January 2026 to February 2026, taught by Chris. The messages are A and B.');
   });
 });
+
+import { keyPointList } from './messageSeo';
+describe('keyPointList', () => {
+  it('reads dash and bullet lines', () => {
+    expect(keyPointList('- One thing\n\n* Two things\n3. Three')).toEqual(['One thing', 'Two things', 'Three']);
+    expect(keyPointList('')).toEqual([]);
+  });
+});

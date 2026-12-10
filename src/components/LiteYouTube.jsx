@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import YtThumb from './YtThumb';
 import SafeIcon from '../common/SafeIcon';
 import { FiPlay } from 'react-icons/fi';
@@ -6,14 +6,17 @@ import { FiPlay } from 'react-icons/fi';
 
 // Shows a thumbnail and only loads the YouTube player after a click, so nothing plays
 // by itself and the page does not download the player until someone wants it.
-export default function LiteYouTube({ id, title }) {
+export default function LiteYouTube({ id, title, start = 0, seekKey = 0 }) {
   const [playing, setPlaying] = useState(false);
+  // A chapter link sets a new seekKey, which starts the video at that time.
+  useEffect(() => { if (seekKey) setPlaying(true); }, [seekKey]);
 
   if (playing) {
     return (
       <iframe
+        key={seekKey}
         className="w-full h-full"
-        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+        src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${Math.floor(start)}` : ''}`}
         title={title}
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
         allowFullScreen

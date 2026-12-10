@@ -1,6 +1,7 @@
 // Turns a YouTube video into the fields of a message. Titles on the channel usually look like
 // "Acts :: Who Is the Gospel For? // Josh Osborn" (series :: title // speaker, with an optional date such as 7.25.2021). Anything that does
 // not fit that shape keeps its whole title, and staff can edit every field after importing.
+import { chaptersFromDescription, stripChapterLines } from './chapters';
 
 const DATE_RE = /^(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})$/;
 
@@ -92,7 +93,8 @@ export function sundayOnOrBefore(timestamp, timeZone = 'America/New_York') {
 
 export function toMessage(video) {
   const { title, speaker, series, date } = parseVideoTitle(video.title);
-  const split = splitDescription(video.description);
+  const split = splitDescription(stripChapterLines(video.description));
+  const chapters = chaptersFromDescription(video.description);
   return {
     title: title || video.title,
     speaker,
@@ -101,6 +103,7 @@ export function toMessage(video) {
     description: split.summary.slice(0, 4000),
     discussion_questions: split.questions.slice(0, 8000),
     video_url: `https://www.youtube.com/watch?v=${video.id}`,
+    ...(chapters ? { chapters } : {}),
   };
 }
 

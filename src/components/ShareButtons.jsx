@@ -28,6 +28,8 @@ export default function ShareButtons({ title, url }) {
       {canShare && <button type="button" className={btn} onClick={() => navigator.share({ title, url: link }).catch(() => {})}>Share</button>}
       <button type="button" className={btn} onClick={copy}>{copied ? 'Link copied' : 'Copy link'}</button>
       <a className={btn} href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${title}\n${link}`)}`}>Email</a>
+      <a className={btn} href={`sms:?&body=${encodeURIComponent(`${title} ${link}`)}`}>Text</a>
+      <a className={btn} href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`} target="_blank" rel="noopener noreferrer">Facebook<span className="sr-only"> (opens in a new tab)</span></a>
       <span role="status" className="sr-only">{copied ? 'Link copied to the clipboard' : ''}</span>
     </div>
   );

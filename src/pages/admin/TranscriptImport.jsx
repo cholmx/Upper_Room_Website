@@ -46,7 +46,7 @@ export default function TranscriptImport({ items, onClose, onDone }) {
   const callAi = async (fn, id) => {
     let res; let out = '';
     for (let attempt = 0; attempt < 3; attempt += 1) {
-      res = await backend.rpc(fn, fn === 'ai_summarize_message' ? { sermon_id: Number(id), force: false } : { sermon_id: Number(id), replace: false });
+      res = await backend.rpc(fn, fn === 'ai_summarize_message' || fn === 'ai_key_points' ? { sermon_id: Number(id), force: false } : { sermon_id: Number(id), replace: false });
       out = res.status === 'success' ? String(res.data ?? '') : '';
       if (!transient(res, out)) break;
       await sleep(3000 * (attempt + 1));
@@ -80,6 +80,8 @@ export default function TranscriptImport({ items, onClose, onDone }) {
         const c = await callAi('ai_review_message', saved[i]);
         if (c && c[0] !== '!') tagged += 1; else if (c && c !== '!already_set' && c[0] === '!') problems += 1;
         if (c === '!no_key' || c === '!no_categories') break;
+        await sleep(1100);
+        await callAi('ai_key_points', saved[i]);
         await sleep(1100);
       }
       setAiState({ working: false, wrote, tagged, problems, total: saved.length });

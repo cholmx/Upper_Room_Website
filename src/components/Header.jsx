@@ -6,7 +6,7 @@ import { useSite } from '../settings';
 import Logo from './Logo';
 import { Btn } from './ui';
 import SafeIcon from '../common/SafeIcon';
-import { FiMenu, FiX, FiChevronDown } from 'react-icons/fi';
+import { FiMenu, FiX, FiChevronDown, FiSearch } from 'react-icons/fi';
 
 
 const linkBase = 'whitespace-nowrap font-display font-bold text-[0.95rem] tracking-wide py-1 inline-flex items-center gap-1';
@@ -159,6 +159,9 @@ export default function Header() {
               ? <a key={item.label} href={SITE.giveUrl} target="_blank" rel="noopener noreferrer" className={`${linkBase} ${light ? linkOffLight : linkOff}`}>{item.label}<span className="sr-only"> (opens in a new tab)</span></a>
               : <NavLink key={item.to} to={item.to} end={item.to === '/'} className={({ isActive }) => `${linkBase} ${isActive ? (light ? linkOnLight : linkOn) : (light ? linkOffLight : linkOff)}`}>{item.label}</NavLink>))}
         </nav>
+        <div className="flex items-center gap-2">
+          <Link to="/search" aria-label="Search the site" className={`p-2 rounded-full transition-colors ${light ? 'hover:bg-white/10' : 'hover:bg-[#1C2A2B]/5'}`}><SafeIcon icon={FiSearch} size={22} /></Link>
+        </div>
         <div className="flex items-center gap-2 xl:hidden">
           <button type="button" className={`p-2 rounded-full transition-colors ${light ? 'hover:bg-white/10' : 'hover:bg-[#1C2A2B]/5'}`} aria-expanded={open} aria-controls="mobile-menu" aria-label="Open menu" onClick={() => setOpen(true)}>
             <SafeIcon icon={FiMenu} size={24} />

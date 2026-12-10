@@ -12,6 +12,7 @@ import useImageFade from './hooks/useImageFade';
 import ErrorBoundary from './components/ErrorBoundary';
 
 const Home = lazy(() => import('./pages/Home'));
+const Search = lazy(() => import('./pages/Search'));
 const PlanYourVisit = lazy(() => import('./pages/PlanYourVisit'));
 const About = lazy(() => import('./pages/About'));
 const CoreValues = lazy(() => import('./pages/CoreValues'));
@@ -106,7 +107,7 @@ export function AppBody() {
           ['/leadership', Leadership], ['/messages', Messages], ['/messages/series/:series', MessageSeries], ['/messages/:slug', MessageDetail],
           ['/discipleship', Discipleship], ['/sozo', Sozo], ['/shine', Shine],
           ['/give', Give], ['/events', Events], ['/growth-campaign', GrowthCampaign], ['/contact', Contact], ['/connect', Connect],
-          ['/accessibility', Accessibility], ['/privacy', Privacy], ['/unsubscribe', Unsubscribe], ['/blog', Blog], ['/blog/:id', BlogPost], ['/p/:slug', CustomPage],
+          ['/accessibility', Accessibility], ['/privacy', Privacy], ['/unsubscribe', Unsubscribe], ['/search', Search], ['/blog', Blog], ['/blog/:id', BlogPost], ['/p/:slug', CustomPage],
         ].map(([path, Page]) => (
           <Route key={path} path={path} element={<PublicLayout><Page /></PublicLayout>} />
         ))}

@@ -9,10 +9,11 @@ import { NAV } from './content/nav';
 import { SITE } from './config';
 import * as utils from './utils';
 import * as messageSeo from './lib/messageSeo';
+import * as chaptersLib from './lib/chapters';
 import { parseCategories } from './lib/categories';
 import { plainText } from './lib/markdown';
 
-export { SEO, SEO_ROUTES, schemaFor, NAV, SITE, utils, messageSeo, parseCategories, plainText };
+export { SEO, SEO_ROUTES, schemaFor, NAV, SITE, utils, messageSeo, chaptersLib, parseCategories, plainText };
 
 // Draws one page to a string of HTML. Used only at build time to make the static copies for crawlers.
 export function render(url) {

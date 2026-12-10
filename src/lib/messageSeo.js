@@ -77,3 +77,7 @@ export function aboutSeries(name, items, { siteName, place = 'Columbiana, Ohio' 
 }
 
 export const seriesDescription = (name, items, siteName) => cut(aboutSeries(name, items, { siteName }), 158);
+
+// The takeaway lines of a message: each line that starts with a dash or bullet.
+export const keyPointList = (text) => String(text || '').replace(/\r/g, '').split('\n')
+  .map(l => l.replace(/^\s*(?:[-*\u2022]|\d+[.)])\s+/, '').trim()).filter(Boolean);
