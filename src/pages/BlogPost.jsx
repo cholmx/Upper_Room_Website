@@ -47,7 +47,7 @@ export default function BlogPost() {
         </div>
         <h1 className="text-4xl md:text-6xl mb-10">{live.title}</h1>
         {live.image_url && (
-          <img src={live.image_url} alt="" className="w-full rounded-2xl mb-12 elev-1" />
+          <img src={live.image_url} alt={live.title} className="w-full rounded-2xl mb-12 elev-1" />
         )}
         <RichText value={live.body} className="text-[1rem] md:text-base" />
       </div>

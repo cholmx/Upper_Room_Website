@@ -29,6 +29,8 @@ export default function PlanYourVisit() {
         intro="Walking into a church for the first time takes some courage. This page walks through a Sunday morning so you know what to expect before you arrive. Come as you are. We are glad you are coming."
       >
         <Btn to="/connect" variant="primary">Fill Out the Connect Card</Btn>
+        <Btn href={SITE.googleMapsUrl} variant="light">Directions in Google Maps</Btn>
+        <Btn href={SITE.appleMapsUrl} variant="light">Directions in Apple Maps</Btn>
       </PageHeader>
 
       <Section tone="gray">

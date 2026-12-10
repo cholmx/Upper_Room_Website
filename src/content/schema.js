@@ -74,6 +74,24 @@ export function sundayService() {
   };
 }
 
+// The church itself, so search engines and assistants can show its address, phone, hours and profiles.
+export function church() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Church',
+    '@id': `${SITE.url}/#church`,
+    name: SITE.name,
+    url: abs('/'),
+    logo: abs('/icon-512.png'),
+    image: [abs('/og-default.png')],
+    email: SITE.email,
+    telephone: SITE.phone,
+    address: PLACE.address,
+    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Sunday', opens: '10:30', closes: '11:45' }],
+    sameAs: (SITE.social || []).map(s => s.url).filter(Boolean),
+  };
+}
+
 export function podcast() {
   return {
     '@context': 'https://schema.org',
@@ -116,6 +134,7 @@ export function schemaFor(path) {
   const title = (SEO[key]?.[0] || '').split('|')[0].trim();
   const out = [];
   out.push(path === '/' ? breadcrumbs([[SITE.name, '/']]) : breadcrumbs([[SITE.name, '/'], [title, path]]));
+  if (key === 'home') out.push(church());
   if (key === 'home' || key === 'plan') out.push(sundayService());
   if (key === 'faq') out.push(faqPage(VISIT_FAQ));
   if (key === 'discipleship') out.push(faqPage(DISCIPLESHIP_FAQ));

@@ -189,6 +189,13 @@ export default function MessageDetail() {
           <div className="mt-8"><Btn to={seriesPath(m.series)} variant="green">See the whole series</Btn></div>
         </Section>
       )}
+      <Section tone="cream">
+        <div className="max-w-3xl">
+          <h2 className="text-3xl md:text-5xl mb-4">New here?</h2>
+          <p className="text-[1rem] leading-relaxed text-black">We meet Sundays at 10:30am in Columbiana, Ohio. See what a Sunday looks like and plan your first visit.</p>
+          <div className="mt-6 flex flex-wrap gap-3"><Btn to="/plan-your-visit" variant="green">Plan Your Visit</Btn><Btn to="/faq" variant="light">Visitor questions</Btn></div>
+        </div>
+      </Section>
       {similar.length > 0 && (
         <Section tone="white">
           <h2 className="text-3xl md:text-5xl mb-8">More on {myCats.slice(0, 2).join(' and ')}</h2>

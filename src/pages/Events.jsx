@@ -6,7 +6,7 @@ import { useSite } from '../settings';
 import { Btn, Section, PageHeader } from '../components/ui';
 import { CardSkeletons, ErrorState } from '../components/StateViews';
 import { upcoming, timeRange, frequencyLabel, groupOf, plain, blurb, eventJsonLd } from '../lib/events';
-import { safeUrl } from '../utils';
+import { safeUrl, downloadIcs } from '../utils';
 
 const MONTH = (d) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
@@ -38,7 +38,10 @@ function Card({ ev, date }) {
             <p className="mt-2 text-[1rem] leading-snug text-black">{plain(more)}</p>
           </details>
         )}
-        {link && <div className="mt-4"><Btn href={link} variant="green">{ev.needs_signup ? 'Sign up' : 'Learn more'}</Btn></div>}
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          {link && <Btn href={link} variant="green">{ev.needs_signup ? 'Sign up' : 'Learn more'}</Btn>}
+          <button type="button" onClick={() => downloadIcs({ ...ev, occurrence_date: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}` })} className="underline underline-offset-4 font-semibold min-h-[44px]">Add to calendar<span className="sr-only">: {plain(ev.title)}</span></button>
+        </div>
       </div>
     </li>
   );
