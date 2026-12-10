@@ -3,7 +3,7 @@ import { SEO_ROUTES } from '../src/content/seo.js';
 import { messagePath, seriesPath } from '../src/utils.js';
 
 export const env = loadEnv('production', process.cwd(), 'VITE_');
-export const SITE_URL = (env.VITE_SITE_URL || 'https://www.urfellowship.com').replace(/\/$/, '');
+export const SITE_URL = (env.VITE_SITE_URL || 'https://urfellowship.com').replace(/\/$/, '');
 
 export const STATIC_ROUTES = Object.values(SEO_ROUTES);
 

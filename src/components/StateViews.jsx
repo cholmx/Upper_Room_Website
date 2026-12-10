@@ -1,3 +1,4 @@
+import useNoIndex from '../hooks/useNoIndex';
 import React from 'react';
 
 export function Spinner({ label = 'Loading' }) {
@@ -40,6 +41,7 @@ export function ErrorState({ message, onRetry }) {
 }
 
 export function NotFound({ what = 'page' }) {
+  useNoIndex();
   return (
     <div className="min-h-[60vh] pt-40 px-6 text-center">
       <div className="max-w-xl mx-auto p-12 rounded-3xl neu">

@@ -219,3 +219,16 @@ describe('uploadDateTime', () => {
     expect(uploadDateTime(null)).toBeUndefined();
   });
 });
+
+describe('pagePath', () => {
+  it('puts the slash the host adds on page addresses, and leaves the home page and files alone', async () => {
+    const { pagePath } = await import('./utils');
+    expect(pagePath('/messages')).toBe('/messages/');
+    expect(pagePath('/messages/150-sharing-the-good-news')).toBe('/messages/150-sharing-the-good-news/');
+    expect(pagePath('/')).toBe('/');
+    expect(pagePath('/messages/')).toBe('/messages/');
+    expect(pagePath('/sitemap.xml')).toBe('/sitemap.xml');
+    expect(pagePath('/og-default.png')).toBe('/og-default.png');
+    expect(pagePath('/faq#what-should-i-wear')).toBe('/faq#what-should-i-wear');
+  });
+});

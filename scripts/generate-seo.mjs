@@ -2,14 +2,14 @@
 import { writeFile } from 'node:fs/promises';
 import { collectRoutes, readLiveContent, SITE_URL } from './lib.mjs';
 import { SEO, SEO_ROUTES } from '../src/content/seo.js';
-import { messagePath } from '../src/utils.js';
+import { messagePath, pagePath } from '../src/utils.js';
 import { BELIEFS } from '../src/content/beliefs.js';
 import { CORE_VALUES, CORE_VALUES_INTRO, INSIDE_OUT } from '../src/content/values.js';
 import { DISCIPLESHIP_FAQ, SOZO_FAQ, VISIT_FAQ_GROUPS } from '../src/content/faqs.js';
 import { DEFAULT_LEADERS, LEADERSHIP_INTRO } from '../src/content/leaders.js';
 
 const routes = await collectRoutes();
-const urls = routes.map(r => `  <url><loc>${SITE_URL}${r.path}</loc>${r.lastmod ? `<lastmod>${r.lastmod}</lastmod>` : ''}</url>`);
+const urls = routes.map(r => `  <url><loc>${SITE_URL}${pagePath(r.path)}</loc>${r.lastmod ? `<lastmod>${r.lastmod}</lastmod>` : ''}</url>`);
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
 // Search engines and AI assistants are welcome. Only the sign-in page and the admin are kept out.
@@ -28,7 +28,7 @@ await writeFile('dist/robots.txt', robots);
 
 // llms.txt: a plain summary written for AI assistants (see llmstxt.org).
 const { messages } = await readLiveContent();
-const pageLine = (key) => `- [${SEO[key][0].split('|')[0].trim()}](${SITE_URL}${SEO_ROUTES[key]}): ${SEO[key][1]}`;
+const pageLine = (key) => `- [${SEO[key][0].split('|')[0].trim()}](${SITE_URL}${pagePath(SEO_ROUTES[key])}): ${SEO[key][1]}`;
 const llms = [
   '# Upper Room Fellowship',
   '',
@@ -52,8 +52,8 @@ const llms = [
   '',
   '## Recent messages',
   ...(messages.length
-    ? messages.slice(0, 25).map(m => `- [${m.title}](${SITE_URL}${messagePath(m)})${[m.speaker, String(m.date || '').slice(0, 10)].filter(Boolean).length ? `: ${[m.speaker, String(m.date || '').slice(0, 10)].filter(Boolean).join(', ')}` : ''}`)
-    : [`- See ${SITE_URL}/messages`]),
+    ? messages.slice(0, 25).map(m => `- [${m.title}](${SITE_URL}${pagePath(messagePath(m))})${[m.speaker, String(m.date || '').slice(0, 10)].filter(Boolean).length ? `: ${[m.speaker, String(m.date || '').slice(0, 10)].filter(Boolean).join(', ')}` : ''}`)
+    : [`- See ${SITE_URL}/messages/`]),
   '',
 ].join('\n');
 await writeFile('dist/llms.txt', llms);
@@ -71,7 +71,7 @@ const full = [
   '- Adult and kids classes: 9:30am. Worship: 10:30am, with live music, Bible teaching and time for coffee and conversation.',
   '- Kids programs for birth through 5th grade. Wednesday evenings 6:30 to 8:00pm: adult classes, junior high and high school youth groups, and childcare.',
   '- First Steps is a short get-together after the service on the first Sunday of every month, for people who want to hear more about the church and how to get connected.',
-  '- Phone 330.482.9058, email info@urfellowship.com. Plan a visit: ' + SITE_URL + '/plan-your-visit',
+  '- Phone 330.482.9058, email info@urfellowship.com. Plan a visit: ' + SITE_URL + '/plan-your-visit/',
   '',
   '## Frequently asked questions from visitors',
   ...VISIT_FAQ_GROUPS.flatMap(g => [`### ${g.title}`, fq(g.items.map(([q, a]) => [q, a])), '']),

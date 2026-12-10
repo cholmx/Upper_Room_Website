@@ -14,7 +14,7 @@ export const SITE = {
   tagline: 'Transforming lives that transform communities.',
   mission: 'Know God. Share Life. Serve Others.',
   founded: 1971,
-  url: (import.meta.env.VITE_SITE_URL || 'https://www.urfellowship.com').replace(/\/$/, ''),
+  url: (import.meta.env.VITE_SITE_URL || 'https://urfellowship.com').replace(/\/$/, ''),
   email: 'info@urfellowship.com',
   phone: '330.482.9058',
   phoneHref: 'tel:3304829058',

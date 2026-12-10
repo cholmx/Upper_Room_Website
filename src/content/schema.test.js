@@ -24,7 +24,7 @@ describe('structured data', () => {
   });
   it('builds a breadcrumb trail with full addresses', () => {
     const b = breadcrumbs([['Home', '/'], ['About', '/about']]);
-    expect(b.itemListElement[1].item).toMatch(/^https?:\/\/.+\/about$/);
+    expect(b.itemListElement[1].item).toMatch(/^https?:\/\/.+\/about\/$/);
     expect(b.itemListElement[1].position).toBe(2);
   });
   it('builds FAQ data from pairs', () => {

@@ -1,11 +1,12 @@
 // Structured data (JSON-LD) that tells search engines and AI assistants what each page is about.
 // Used by the page hooks in the browser and by the build step that writes the static copies of the pages.
+import { pagePath } from '../utils';
 import { SITE } from '../config';
 import { SEO, SEO_ROUTES } from './seo';
 import { DISCIPLESHIP_FAQ, VISIT_FAQ, SOZO_FAQ } from './faqs';
 import { DEFAULT_LEADERS } from './leaders';
 
-const abs = (path) => `${SITE.url}${path}`;
+const abs = (path) => `${SITE.url}${pagePath(path)}`;
 
 const PLACE = {
   '@type': 'Place',

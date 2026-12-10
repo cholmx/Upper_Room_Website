@@ -267,3 +267,12 @@ export function uploadDateTime(message) {
   const made = message && message.created_at ? new Date(message.created_at) : null;
   return made && !Number.isNaN(made.getTime()) ? made.toISOString() : undefined;
 }
+
+// The address a page is served at. The host sends every page to its address with a slash at the end ("/messages" goes to
+// "/messages/"), so that is the address search engines are told about. The home page is "/", and files such as
+// "/sitemap.xml" keep their name.
+export const pagePath = (path) => {
+  const p = String(path || '/');
+  if (p === '/' || p.endsWith('/') || /\.[a-z0-9]+$/i.test(p) || p.includes('#') || p.includes('?')) return p;
+  return `${p}/`;
+};

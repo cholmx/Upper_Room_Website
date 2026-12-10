@@ -80,7 +80,7 @@ describe('event structured data', () => {
     expect(j.location.address.streetAddress).toBe('500 Sponseller Road');
     expect(j.organizer.url).toBe('https://www.urfellowship.com/');
     expect(j.startDate).toBe('2026-11-20T11:45:00');
-    expect(j.url).toBe('https://www.urfellowship.com/events');
+    expect(j.url).toBe('https://www.urfellowship.com/events/');
   });
 
   it('uses the church address for rooms in the building and the written place for other locations', async () => {

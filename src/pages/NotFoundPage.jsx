@@ -1,3 +1,4 @@
+import useNoIndex from '../hooks/useNoIndex';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import usePageMeta from '../hooks/usePageMeta';
@@ -6,6 +7,7 @@ import { Btn, Section, Cards, Card } from '../components/ui';
 
 export default function NotFoundPage() {
   usePageMeta('notFound');
+  useNoIndex();
   const SITE = useSite();
   const navigate = useNavigate();
   const [term, setTerm] = useState('');

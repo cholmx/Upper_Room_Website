@@ -1,3 +1,4 @@
+import { pagePath } from '../utils';
 import { useEffect } from 'react';
 import { SITE } from '../config';
 import { SEO } from '../content/seo';
@@ -24,13 +25,13 @@ export default function usePageMeta(keyOrTitle, description, extra = {}) {
     setMeta('meta[name="description"]', 'content', desc);
     setMeta('meta[property="og:title"]', 'content', title);
     setMeta('meta[property="og:description"]', 'content', desc);
-    setMeta('meta[property="og:url"]', 'content', `${SITE.url}${path}`);
+    setMeta('meta[property="og:url"]', 'content', `${SITE.url}${pagePath(path)}`);
     setMeta('meta[property="og:image"]', 'content', image);
     setMeta('meta[property="og:type"]', 'content', type || 'website');
     setMeta('meta[property="twitter:title"]', 'content', title);
     setMeta('meta[property="twitter:description"]', 'content', desc);
     setMeta('meta[property="twitter:image"]', 'content', image);
-    setMeta('link[rel="canonical"]', 'href', `${SITE.url}${path}`);
+    setMeta('link[rel="canonical"]', 'href', `${SITE.url}${pagePath(path)}`);
 
     // Structured data for the page, replaced whenever the page changes.
     const added = schemaFor(path).map(data => {

@@ -33,7 +33,7 @@ try {
 
   // Puts a page's own title, description, address, picture and structured data into the shared page.
   const page = ({ title, description, route, image, type = 'website', schema = [], body }) => {
-    const url = `${SITE_URL}${route}`;
+    const url = `${SITE_URL}${utils.pagePath(route)}`;
     const img = image || `${SITE_URL}${SITE.defaultOgImage}`;
     let html = template;
     const sub = (re, value) => { html = html.replace(re, (_m, a, b) => `${a}${esc(value)}${b}`); };
@@ -80,7 +80,7 @@ try {
     let body = await mod.render(route);
     if (route === '/' && messages[0]) {
       const m = messages[0];
-      body = body.replace('Loading the latest message.', () => `<a href="${esc(messagePath(m))}">${esc(m.title)}</a>${meta(m) ? ` ${esc(meta(m))}` : ''}`);
+      body = body.replace('Loading the latest message.', () => `<a href="${esc(utils.pagePath(messagePath(m)))}">${esc(m.title)}</a>${meta(m) ? ` ${esc(meta(m))}` : ''}`);
     }
     if (body.length < 500) { console.warn(`[static] skipped ${route} (nothing drawn)`); continue; }
     await write(route, page({ title: SEO[key][0], description: SEO[key][1], route, image: shareImage(key), schema: schemaFor(route), body }));
@@ -117,8 +117,8 @@ try {
   saved += 1;
 
   const series = groupSeries(messages);
-  const list = (items) => `<ul>${items.map(m => `<li><a href="${esc(messagePath(m))}">${esc(m.title)}</a>${meta(m) ? ` <span>${esc(meta(m))}</span>` : ''}${m.series ? ` <span>Series: ${esc(m.series)}</span>` : ''}</li>`).join('')}</ul>`;
-  const crumbs = (list2) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list2.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}${p}` })) });
+  const list = (items) => `<ul>${items.map(m => `<li><a href="${esc(utils.pagePath(messagePath(m)))}">${esc(m.title)}</a>${meta(m) ? ` <span>${esc(meta(m))}</span>` : ''}${m.series ? ` <span>Series: ${esc(m.series)}</span>` : ''}</li>`).join('')}</ul>`;
+  const crumbs = (list2) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list2.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE_URL}${utils.pagePath(p)}` })) });
 
   // Messages page
   await write('/messages', page({

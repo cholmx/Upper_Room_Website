@@ -119,7 +119,7 @@ export function eventJsonLd(ev, date, site) {
   const onSite = !where || ON_SITE.test(where) || where.toLowerCase().includes(String(site.name).toLowerCase());
   const description = (blurb(ev) || plain(ev.details)).replace(/\s+/g, ' ').trim().slice(0, 300)
     || `${plain(ev.title)} at ${site.name} in ${site.address.city}, ${site.address.region === 'OH' ? 'Ohio' : site.address.region}.`;
-  const link = /^https?:\/\//i.test(String(ev.link || '')) ? ev.link : `${site.url}/events`;
+  const link = /^https?:\/\//i.test(String(ev.link || '')) ? ev.link : `${site.url}/events/`;
   // The end is only given when the event says when it ends. A long event ends on its last day.
   const e = /^(\d{2}):(\d{2})/.exec(String(ev.end_time || ''));
   let endDate;
