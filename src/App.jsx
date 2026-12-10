@@ -131,6 +131,8 @@ export function AppBody() {
         <Route path="/youth" element={<Navigate to="/plan-your-visit" replace />} />
         <Route path="/table-groups" element={<Navigate to="/discipleship" replace />} />
         <Route path="/worship-team" element={<Navigate to="/plan-your-visit" replace />} />
+        <Route path="/groups" element={<Navigate to="/discipleship" replace />} />
+        <Route path="/groups.html" element={<Navigate to="/discipleship" replace />} />
         <Route path="/serve" element={<Navigate to="/discipleship" replace />} />
         <Route path="/outreach" element={<Navigate to="/" replace />} />
         <Route path="/transforming-together" element={<Navigate to="/growth-campaign" replace />} />

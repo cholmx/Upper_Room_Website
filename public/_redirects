@@ -22,6 +22,8 @@
 /rental    /contact    301
 /247prayer    /contact    301
 /prophetic    /core-values    301
+/groups    /discipleship    301
+/groups.html    /discipleship    301
 /new-here/    /plan-your-visit    301
 /visit/    /plan-your-visit    301
 /next-steps/    /plan-your-visit    301
@@ -46,4 +48,6 @@
 /rental/    /contact    301
 /247prayer/    /contact    301
 /prophetic/    /core-values    301
+/groups/    /discipleship    301
+/groups.html/    /discipleship    301
 /*    /index.html   200
