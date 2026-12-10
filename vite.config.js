@@ -22,7 +22,7 @@ function searchOutputsPlugin() {
     configResolved(config) { skip = Boolean(config.build.ssr) || process.env.URF_STATIC === '1'; },
     closeBundle() {
       if (skip) return;
-      for (const script of ['scripts/generate-seo.mjs', 'scripts/prerender-static.mjs']) {
+      for (const script of ['scripts/generate-seo.mjs', 'scripts/prerender-static.mjs', 'scripts/indexnow.mjs']) {
         const run = spawnSync(process.execPath, [script], { stdio: 'inherit', env: { ...process.env, URF_STATIC: '1' } });
         if (run.status !== 0) console.warn(`[search-outputs] ${script} did not finish, continuing.`);
       }
@@ -32,7 +32,7 @@ function searchOutputsPlugin() {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
-  const siteUrl = (env.VITE_SITE_URL || 'https://www.urfellowship.com').replace(/\/$/, '');
+  const siteUrl = (env.VITE_SITE_URL || 'https://urfellowship.com').replace(/\/$/, '');
 
   return {
     plugins: [react(), siteUrlPlugin(siteUrl), searchOutputsPlugin()],
