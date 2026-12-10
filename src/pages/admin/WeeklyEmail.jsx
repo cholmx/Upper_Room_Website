@@ -179,7 +179,7 @@ export default function WeeklyEmail() {
             <p className="text-lg font-bold">{on ? 'The weekly email is on' : 'The weekly email is off'}</p>
             <p className="text-sm text-black mt-1">
               {on
-                ? `It goes out every Wednesday morning at ${cfg.send_hour}:00 Eastern to everyone who is signed up. It sends once a day at most.`
+                ? `It goes out every Wednesday to everyone who is signed up, from ${cfg.send_hour}:00 Eastern. If this week's message is not published yet, it waits and goes out as soon as the message is up, or at 5pm Eastern at the latest, with the newest message you have. It sends once a day at most.`
                 : 'Nothing is sent until you turn it on. Sign-ups from the website are collected either way.'}
             </p>
             <p className="text-sm text-black mt-1">{active} {active === 1 ? 'person is' : 'people are'} signed up.{last ? ` The last email went out ${day(last.issue_date)} to ${last.recipients} people.` : ''}</p>

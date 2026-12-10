@@ -18,7 +18,7 @@ export default function WeeklySignup({ variant = 'band', source = 'Website' }) {
     setState({ status: 'busy', message: '' });
     const res = await backend.rpc('subscribe_weekly', { p_name: name.trim(), p_email: email.trim(), p_website: trap, p_source: source });
     if (res.status === 'success' && res.data === 'ok') {
-      setState({ status: 'done', message: 'You are on the list. Watch for a short confirmation email, and the first weekly email on Wednesday morning.' });
+      setState({ status: 'done', message: 'You are on the list. Watch for a short confirmation email, and the first weekly email on Wednesday.' });
       setName(''); setEmail('');
     } else if (res.status === 'success' && res.data === 'invalid') {
       setState({ status: 'error', message: 'That email address does not look right. Please check it and try again.' });
@@ -58,7 +58,7 @@ export default function WeeklySignup({ variant = 'band', source = 'Website' }) {
       <div className="px-6 md:px-10 py-10 md:py-12 border-b border-white/10 relative z-10">
         <div className="max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-display font-bold text-white">The weekly URF email</h2>
-          <p className="mt-2 mb-5 text-[0.95rem] text-white/85">Every Wednesday morning: last Sunday’s message, a thought for the week, and what is happening at church in the next seven days.</p>
+          <p className="mt-2 mb-5 text-[0.95rem] text-white/85">Every Wednesday: last Sunday’s message, a thought for the week, and what is happening at church in the next seven days.</p>
           {form}
         </div>
       </div>
@@ -68,7 +68,7 @@ export default function WeeklySignup({ variant = 'band', source = 'Website' }) {
   return (
     <div className="relative max-w-3xl">
       <h2 className="text-3xl md:text-5xl mb-4">The weekly URF email</h2>
-      <p className="text-[1rem] leading-relaxed text-black mb-6">Every Wednesday morning we send one short email with last Sunday’s message, a thought for the week, and the events coming up in the next seven days. You can leave at any time.</p>
+      <p className="text-[1rem] leading-relaxed text-black mb-6">Every Wednesday we send one short email with last Sunday’s message, a thought for the week, and the events coming up in the next seven days. You can leave at any time.</p>
       {form}
     </div>
   );
