@@ -11,12 +11,15 @@ import { useSite } from '../../settings';
 
 const isExternal = (to) => /^(https?:|mailto:|tel:|sms:)/i.test(to);
 
+// Two looks: a filled button and an outline button (light for dark backgrounds).
+// Older names stay as aliases so nothing breaks.
+const FILLED = 'btn btn-solid';
 const BTN = {
-  primary: 'btn btn-solid',
-  accent: 'btn bg-[#C65D3B] text-white border-[#C65D3B] hover:bg-[#1C2A2B] hover:border-[#1C2A2B]',
-  gold: 'btn bg-[#F9AB55] text-[#1C2A2B] border-[#F9AB55] hover:bg-[#C65D3B] hover:text-white hover:border-[#C65D3B]',
-  green: 'btn bg-[#172B2C] text-white border-[#172B2C] hover:bg-[#F9AB55] hover:text-[#1C2A2B] hover:border-[#F9AB55]',
-  dark: 'btn bg-[#1C2A2B] text-white border-[#1C2A2B] hover:bg-[#F9AB55] hover:text-[#1C2A2B] hover:border-[#F9AB55]',
+  primary: FILLED,
+  accent: FILLED,
+  gold: FILLED,
+  green: FILLED,
+  dark: FILLED,
   ghost: 'btn btn-outline',
   light: 'btn btn-outline-dark',
 };

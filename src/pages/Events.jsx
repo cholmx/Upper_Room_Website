@@ -39,7 +39,7 @@ function Card({ ev, date }) {
           </details>
         )}
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          {link && <Btn href={link} variant="green">{ev.needs_signup ? 'Sign up' : 'Learn more'}</Btn>}
+          {link && <Btn href={link} variant="primary">{ev.needs_signup ? 'Sign up' : 'Learn more'}</Btn>}
           <button type="button" onClick={() => downloadIcs({ ...ev, occurrence_date: `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}` })} className="underline underline-offset-4 font-semibold min-h-[44px]">Add to calendar<span className="sr-only">: {plain(ev.title)}</span></button>
         </div>
       </div>

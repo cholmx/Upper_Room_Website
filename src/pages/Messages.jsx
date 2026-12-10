@@ -144,7 +144,7 @@ export default function Messages() {
                   <h3 className="text-2xl md:text-3xl"><Link to={messagePath(latest)} className="hover:text-[#1C2A2B]">{latest.title}</Link></h3>
                   <p className="mt-2 text-black">{[latest.speaker, latest.date && formatDate(latest.date), latest.scripture].filter(Boolean).join('  |  ')}</p>
                   {latest.description && <p className="mt-3 text-black leading-relaxed line-clamp-4">{plainText(latest.description)}</p>}
-                  <div className="mt-6 flex flex-wrap gap-3"><Btn to={messagePath(latest)} variant="primary">Watch</Btn><Btn href={latestPodcast.listenUrl || safeUrl(latest.audio_url) || SITE.podcasts.apple} variant="dark">Listen</Btn></div>
+                  <div className="mt-6 flex flex-wrap gap-3"><Btn to={messagePath(latest)} variant="primary">Watch</Btn><Btn href={latestPodcast.listenUrl || safeUrl(latest.audio_url) || SITE.podcasts.apple} variant="primary">Listen</Btn></div>
                 </div>
               </div>
             ) : (
@@ -273,7 +273,7 @@ export default function Messages() {
             <h2 className="text-3xl md:text-5xl mb-5">Listen anywhere</h2>
             <p className="text-base leading-relaxed mb-6">Subscribe to our podcast on Apple Podcasts, Spotify, or your favorite podcast app, and new messages arrive automatically. Take them along on a commute, a workout, or a quiet morning.</p>
             <div className="flex flex-wrap gap-3">
-              <Btn href={SITE.podcasts.apple} variant="gold">Apple Podcasts</Btn>
+              <Btn href={SITE.podcasts.apple} variant="primary">Apple Podcasts</Btn>
               <Btn href={SITE.podcasts.spotify} variant="light">Spotify</Btn>
             </div>
           </PhotoBand>

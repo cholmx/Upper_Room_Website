@@ -2,15 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FOOTER_LINKS } from '../content/nav';
 import { useSite } from '../settings';
-import { Btn } from './ui';
 import WeeklySignup from './WeeklySignup';
 
 
-const MORE = [
-  { label: 'Give', to: '/give' },
-  { label: 'Accessibility', to: '/accessibility' },
-  { label: 'Privacy', to: '/privacy' },
-];
 
 
 function FooterLink({ to, external, children }) {
@@ -30,18 +24,8 @@ export default function Footer() {
   return (
     <footer className="w-full max-w-[1312px] mx-auto px-3 md:px-4 pt-1.5 md:pt-2 pb-20 md:pb-4">
     <div className="bg-[#172B2C] text-[#ffffff] relative overflow-hidden rounded-[10px]">
-      <div className="px-6 md:px-10 pt-12 md:pt-16 pb-10 md:pb-12 flex flex-wrap gap-x-10 gap-y-6 items-center justify-between border-b border-white/10 relative z-10">
-        <div>
-          <p className="text-2xl md:text-3xl font-display font-bold text-white">Join us this Sunday</p>
-          <p className="mt-2 text-[0.95rem] text-white/85">Classes at 9:30am. Worship at 10:30am. {SITE.address.street}, {SITE.address.city}.</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Btn to="/plan-your-visit" variant="gold">Plan Your Visit</Btn>
-          <Btn href={SITE.googleMapsUrl} variant="light">Get Directions</Btn>
-        </div>
-      </div>
       <WeeklySignup variant="footer" source="Footer" />
-      <div className="px-6 md:px-10 py-14 md:py-20 flex flex-wrap gap-12 justify-between items-start relative z-10">
+      <div className="px-6 md:px-10 py-12 md:py-16 flex flex-wrap gap-12 justify-between items-start relative z-10">
         <div className="max-w-[26ch]">
           <h2 className="text-[1.4rem] font-normal text-[#F9AB55] mb-4">
             {SITE.name}
@@ -59,8 +43,7 @@ export default function Footer() {
         <div>
           <h2 className={heading}>Visit</h2>
           <address className="not-italic">
-            <FooterLink external to={SITE.googleMapsUrl}>{SITE.address.street}, {SITE.address.city} {SITE.address.region} {SITE.address.postalCode}</FooterLink>
-            <FooterLink external to={SITE.googleMapsUrl}>Get directions</FooterLink>
+            <FooterLink external to={SITE.googleMapsUrl}>{SITE.address.street}, {SITE.address.city} {SITE.address.region} {SITE.address.postalCode} (directions)</FooterLink>
             <FooterLink external to={SITE.phoneHref}>{SITE.phone}</FooterLink>
             <FooterLink external to={`mailto:${SITE.email}`}>{SITE.email}</FooterLink>
             <p className="opacity-90 text-[0.9rem] font-bold mt-1">{SITE.serviceTime}</p>
@@ -68,21 +51,15 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h2 className={heading}>Navigate</h2>
+          <h2 className={heading}>Explore</h2>
           {FOOTER_LINKS.map(l => <FooterLink key={l.to} to={l.to}>{l.label}</FooterLink>)}
+          <FooterLink to="/give">Give</FooterLink>
         </nav>
-
-        <div>
-          <h2 className={heading}>More</h2>
-          {MORE.map(l => (l.href
-            ? <FooterLink key={l.label} external to={SITE.giveUrl}>{l.label}</FooterLink>
-            : <FooterLink key={l.to} to={l.to}>{l.label}</FooterLink>))}
-        </div>
       </div>
 
       <div className="text-center text-[0.8rem] py-6 border-t border-white/10 flex flex-col items-center gap-2 relative z-10 bg-[#1C2A2B]/20">
-        <p className="opacity-80">{SITE.serviceTime}. {SITE.addressLine}.</p>
         <p className="opacity-70">&copy; {new Date().getFullYear()} {SITE.name}. Columbiana, Ohio.</p>
+        <p className="flex gap-5 opacity-80"><Link to="/privacy" className="hover:text-[#F9AB55]">Privacy</Link><Link to="/accessibility" className="hover:text-[#F9AB55]">Accessibility</Link></p>
         <Link to="/admin" rel="nofollow" className="hover:text-[#F9AB55] transition-colors text-[0.7rem] font-normal opacity-70 hover:opacity-100 mt-1">Admin Login</Link>
       </div>
     </div>

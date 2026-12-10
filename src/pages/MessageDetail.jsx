@@ -185,7 +185,7 @@ export default function MessageDetail() {
             {(notesUrl || audio) && (
               <div className="flex flex-wrap gap-3">
                 {notesUrl && <Btn href={notesUrl} variant="primary">Download the notes</Btn>}
-                {audio && <Btn href={audio} variant="dark">Download the audio</Btn>}
+                {audio && <Btn href={audio} variant="primary">Download the audio</Btn>}
               </div>
             )}
           </aside>
@@ -217,7 +217,7 @@ export default function MessageDetail() {
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {more.map(x => <li key={x.id}><MessageCard message={x} /></li>)}
           </ul>
-          <div className="mt-8"><Btn to={seriesPath(m.series)} variant="green">See the whole series</Btn></div>
+          <div className="mt-8"><Btn to={seriesPath(m.series)} variant="primary">See the whole series</Btn></div>
         </Section>
       )}
       <Section tone="white">
@@ -227,7 +227,7 @@ export default function MessageDetail() {
         <div className="max-w-3xl">
           <h2 className="text-3xl md:text-5xl mb-4">New here?</h2>
           <p className="text-[1rem] leading-relaxed text-black">We meet Sundays at 10:30am in Columbiana, Ohio. See what a Sunday looks like and plan your first visit.</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Btn to="/plan-your-visit" variant="green">Plan Your Visit</Btn><Btn to="/faq" variant="light">Visitor questions</Btn></div>
+          <div className="mt-6 flex flex-wrap gap-3"><Btn to="/plan-your-visit" variant="primary">Plan Your Visit</Btn><Btn to="/faq" variant="light">Visitor questions</Btn></div>
         </div>
       </Section>
       {similar.length > 0 && (

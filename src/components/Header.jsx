@@ -87,11 +87,11 @@ function MobileMenu({ onClose }) {
       </div>
       <div className="px-6 pt-2 grid grid-cols-2 gap-3">
         <Btn ref={first} to="/plan-your-visit" variant="primary" onClick={onClose} className="!px-4 text-center">Plan Your Visit</Btn>
-        <Btn to="/give" variant="gold" onClick={onClose} className="!px-4 text-center">Give</Btn>
+        <Btn to="/give" variant="primary" onClick={onClose} className="!px-4 text-center">Give</Btn>
       </div>
       <nav aria-label="Main" className="px-6 py-6 pb-28">
         <ul>
-          {NAV.map(item => (
+          {NAV.filter(item => item.to !== '/plan-your-visit').map(item => (
             <li key={item.label}>
               {item.children ? (
                 <>
@@ -155,6 +155,8 @@ export default function Header() {
         <nav aria-label="Main" className="hidden xl:flex items-center gap-5 pt-1">
           {NAV.map(item => (item.children
             ? <DesktopDropdown key={item.label} item={item} light={light} />
+            : item.button
+              ? <Btn key={item.to} to={item.to} variant="primary" className="!py-2 !px-5">{item.label}</Btn>
             : item.external
               ? <a key={item.label} href={SITE.giveUrl} target="_blank" rel="noopener noreferrer" className={`${linkBase} ${light ? linkOffLight : linkOff}`}>{item.label}<span className="sr-only"> (opens in a new tab)</span></a>
               : <NavLink key={item.to} to={item.to} end={item.to === '/'} className={({ isActive }) => `${linkBase} ${isActive ? (light ? linkOnLight : linkOn) : (light ? linkOffLight : linkOff)}`}>{item.label}</NavLink>))}

@@ -12,9 +12,7 @@ import { plainText } from '../lib/markdown';
 import { parseCategories } from '../lib/categories';
 import NewBadge from '../components/NewBadge';
 import { upcoming, timeRange, plain } from '../lib/events';
-import SafeIcon from '../common/SafeIcon';
-import { FiCalendar, FiUsers, FiHeart } from 'react-icons/fi';
-import { Btn, Section, Cards, Card, SlotImage, PhotoSplit, PhotoBand, MapEmbed } from '../components/ui';
+import { Btn, Section, SlotImage, PhotoBand, MapEmbed } from '../components/ui';
 import LiteYouTube from '../components/LiteYouTube';
 import Spotlights from '../components/Spotlights';
 import { worshipLine } from '../lib/worship';
@@ -47,7 +45,7 @@ export default function Home() {
           <div className="hero-text w-full max-w-[900px] px-6 md:px-10 pb-14 md:pb-20 pt-32 text-left text-white">
             <HeroHeading id="home-h1" lines={SITE.hero.lines && SITE.hero.lines.length ? SITE.hero.lines : [SITE.hero.title]} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-4 leading-[1.1]" />
             {SITE.hero.subtitle && <p className="font-serif text-lg md:text-2xl mb-6 leading-[1.12] md:leading-[1.12] text-white">{SITE.hero.subtitle}</p>}
-            <div className="mt-4">{SITE.hero.buttonLabel && SITE.hero.buttonUrl && <Btn to={SITE.hero.buttonUrl} variant="gold">{SITE.hero.buttonLabel}</Btn>}</div>
+            <div className="mt-4">{SITE.hero.buttonLabel && SITE.hero.buttonUrl && <Btn to={SITE.hero.buttonUrl} variant="primary">{SITE.hero.buttonLabel}</Btn>}</div>
             {worship && <p className="mt-5 text-sm md:text-base">{worship}</p>}
           </div>
         </div>
@@ -67,24 +65,9 @@ export default function Home() {
               <p>We draw on the ancient ways of the church, like prayer, Scripture, and Sabbath, and we believe the Holy Spirit is at work today.</p>
               <p>On Sundays, adult and kids classes begin at 9:30am. Worship follows at 10:30am with live music, clear Bible teaching, and time for coffee and conversation. Kids from birth through 5th grade have their own programs, and Wednesday evenings bring adult classes, youth groups, and childcare. Whether you are new to faith, returning after a long absence, or looking for a church home, we would be glad to meet you.</p>
             </div>
-            <div className="mt-8"><Btn to="/plan-your-visit" variant="green">Plan Your Visit</Btn></div>
+            <div className="mt-8"><Btn to="/plan-your-visit" variant="primary">Plan Your Visit</Btn></div>
           </div>
         </div>
-      </Section>
-
-      <Section tone="gray">
-        <ul className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {[
-            ['Know God', 'Draw close to Him through worship, prayer, and Scripture.'],
-            ['Share Life', 'Build honest friendships and find a church family.'],
-            ['Serve Others', 'Use your gifts to love your neighbors and your city.'],
-          ].map(([t, d]) => (
-            <li key={t} className="bg-white rounded-[10px] p-7 md:p-8">
-              <h2 className="text-3xl md:text-4xl mb-3">{t}</h2>
-              <p className="text-[1rem] leading-relaxed text-black">{d}</p>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section tone="white">
@@ -187,15 +170,6 @@ export default function Home() {
         </Section>
       )}
 
-      <Section tone="white">
-        <h2 className="text-3xl md:text-5xl mb-8">Start here</h2>
-        <Cards cols={3}>
-          <Card title="Plan Your Visit" as="h3" to="/plan-your-visit" linkLabel="Plan your visit" icon={<SafeIcon icon={FiCalendar} size={32} aria-hidden="true" className="text-[#5B8B75]" />}><p>See what a Sunday looks like and tell us you are coming so we can greet you.</p></Card>
-          <Card title="Grow With Us" as="h3" to="/discipleship" linkLabel="Grow with us" icon={<SafeIcon icon={FiUsers} size={32} aria-hidden="true" className="text-[#5B8B75]" />}><p>Join a Sunday morning adult class. Our welcome team can help you find a place.</p></Card>
-          <Card title="Give" as="h3" to="/give" linkLabel="Ways to give" icon={<SafeIcon icon={FiHeart} size={32} aria-hidden="true" className="text-[#5B8B75]" />}><p>Support the ministries and outreach of our church family.</p></Card>
-        </Cards>
-      </Section>
-
       {SITE.campaignHome !== false && (
       <PhotoBand slot="home-campaign" wide>
         <div className="grid md:grid-cols-5 gap-10 md:gap-14 items-center">
@@ -204,7 +178,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl mb-5">Growth Campaign</h2>
             <p className="text-base leading-relaxed max-w-[34rem]">Our building is full, and God is bringing growth. We are choosing to make room for more people to encounter Jesus, and we are doing it together.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Btn href={SITE.campaign.give} variant="gold">Give to the Growth Campaign</Btn>
+              <Btn href={SITE.campaign.give} variant="primary">Give to the Growth Campaign</Btn>
               <Btn to="/growth-campaign" variant="light">Learn More</Btn>
             </div>
           </div>
@@ -235,35 +209,18 @@ export default function Home() {
       </PhotoBand>
       )}
 
-      <PhotoSplit tone="gray" slot="home-columbiana" side="left">
-        <h2 className="text-3xl md:text-5xl mb-5">We love Columbiana</h2>
-        <div className={`space-y-4 ${P}`}>
-          <p>Columbiana has been our home since 1971, and we love this city and the people in it.</p>
-          <p>As you look around this site, you will see photos from Columbiana, the places and the people of the community we are proud to call home.</p>
-        </div>
-      </PhotoSplit>
-
       <Section tone="white">
         <div className="max-w-3xl">
         <h2 className="text-3xl md:text-5xl mb-6">Our Vision</h2>
         <p className="text-xl md:text-2xl leading-snug mb-5 font-serif">We exist to help people know God deeply, share life authentically, and serve others selflessly.</p>
         <p className="text-[1rem] leading-relaxed text-black">Lasting change starts on the inside, as our hearts line up with God’s heart. That conviction shapes how we build relationships, how we pray, and how we serve.</p>
-        <div className="mt-6"><Btn to="/core-values" variant="green">Read Our Core Values</Btn></div>
+        <div className="mt-6"><Btn to="/core-values" variant="primary">Read Our Core Values</Btn></div>
         <blockquote className="mt-8 font-serif italic text-xl leading-snug">
           “By this everyone will know that you are my disciples, if you love one another.”
           <footer className="mt-2 text-base font-serif not-italic">John 13:35</footer>
         </blockquote>
       </div>
       </Section>
-
-      <PhotoBand slot="home-contact">
-        <h2 className="text-3xl md:text-5xl mb-5">Contact Us</h2>
-        <p className="text-base leading-relaxed mb-4">Have a question or a prayer request? Send us a message, and someone from our church family will reply within 48 hours.</p>
-        <p className="text-base leading-relaxed">500 Sponseller Road, Columbiana, Ohio 44408</p>
-        <p className="text-base leading-relaxed"><a className="underline underline-offset-4 font-semibold" href="mailto:Info@urfellowship.com">Info@urfellowship.com</a></p>
-        <p className="text-base leading-relaxed"><a className="underline underline-offset-4 font-semibold" href={SITE.phoneHref}>330.482.9058</a></p>
-        <div className="mt-6"><Btn to="/contact" variant="gold">Send a Message</Btn></div>
-      </PhotoBand>
     </>
   );
 }
