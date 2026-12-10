@@ -73,7 +73,7 @@ export default function MessageSeries() {
         <Section tone={(next || (seenIdx < 0 && chrono.length > 1)) ? 'white' : 'gray'}>
           <SectionHeader title={`More from ${info.name}`} />
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rest.map(m => <li key={m.id}><MessageCard message={m} as="h3" /></li>)}
+            {rest.map(m => <li key={m.id}><MessageCard message={m} as="h3" showSummary /></li>)}
           </ul>
         </Section>
       )}

@@ -47,7 +47,10 @@ export default function MessageDetail() {
   // Remember where a visitor is in a series, so the series page can offer the next message.
   useEffect(() => {
     if (!m?.series) return;
-    try { localStorage.setItem(`urf-series-${slugify(m.series)}`, String(m.id)); } catch { /* storage is off */ }
+    try {
+      localStorage.setItem(`urf-series-${slugify(m.series)}`, String(m.id));
+      localStorage.setItem('urf-last-series', slugify(m.series));
+    } catch { /* storage is off */ }
   }, [m?.id, m?.series]);
 
   const [tab, setTab] = useState('');
