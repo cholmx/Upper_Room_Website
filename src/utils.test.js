@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ytId, ytEmbed, slugify, isLive, expandEvents, buildIcs, imgUrl, formatDate } from './utils';
+import { ytId, ytEmbed, slugify, isLive, expandEvents, buildIcs, imgUrl, formatDate, newSinceBuild } from './utils';
 
 describe('youtube helpers', () => {
   it('extracts ids from watch, short, and embed links', () => {
@@ -230,5 +230,16 @@ describe('pagePath', () => {
     expect(pagePath('/sitemap.xml')).toBe('/sitemap.xml');
     expect(pagePath('/og-default.png')).toBe('/og-default.png');
     expect(pagePath('/faq#what-should-i-wear')).toBe('/faq#what-should-i-wear');
+  });
+});
+
+describe('newSinceBuild', () => {
+  const built = '2026-12-09T12:00:00Z';
+  it('lists live messages added after the build', () => {
+    const list = [{ id: 1, created_at: '2026-12-09T10:00:00Z', published: 1 }, { id: 2, created_at: '2026-12-10T10:00:00Z', published: 1 }, { id: 3, created_at: '2026-12-10T10:00:00Z', published: 0 }];
+    expect(newSinceBuild(list, built).map(m => m.id)).toEqual([2]);
+  });
+  it('is empty without a build time', () => {
+    expect(newSinceBuild([{ id: 1, created_at: '2026-12-10T10:00:00Z' }], '')).toEqual([]);
   });
 });

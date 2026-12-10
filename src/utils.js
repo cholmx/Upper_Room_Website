@@ -276,3 +276,15 @@ export const pagePath = (path) => {
   if (p === '/' || p.endsWith('/') || /\.[a-z0-9]+$/i.test(p) || p.includes('#') || p.includes('?')) return p;
   return `${p}/`;
 };
+
+// Messages that went live after the site was last built. The search copy of a message page is made when the site is
+// published, so these have only the plain shell for crawlers until the next publish.
+export function newSinceBuild(messages, builtAt) {
+  const built = Date.parse(builtAt);
+  if (Number.isNaN(built)) return [];
+  return (messages || []).filter(m => isLive(m)).filter(m => {
+    const added = Date.parse(m.created_at) || 0;
+    const scheduled = m.publish_date ? Date.parse(`${String(m.publish_date).slice(0, 10)}T12:00:00`) || 0 : 0;
+    return Math.max(added, scheduled) > built;
+  });
+}

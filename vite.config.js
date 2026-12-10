@@ -35,6 +35,7 @@ export default defineConfig(({ mode }) => {
   const siteUrl = (env.VITE_SITE_URL || 'https://urfellowship.com').replace(/\/$/, '');
 
   return {
+    define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
     plugins: [react(), siteUrlPlugin(siteUrl), searchOutputsPlugin()],
     resolve: {
       alias: {

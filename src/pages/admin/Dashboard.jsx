@@ -8,6 +8,7 @@ import SitePhotosManager from './SitePhotosManager';
 import WelcomeList from './WelcomeList';
 import WeeklyEmail from './WeeklyEmail';
 import TeamManager from './TeamManager';
+import PublishReminder from './PublishReminder';
 import FormSubmissionsManager from './FormSubmissionsManager';
 import { useAuth } from '../../auth';
 import useNoIndex from '../../hooks/useNoIndex';
@@ -433,6 +434,8 @@ const ContentStudio = () => {
           <h1 className="text-3xl font-bold">{getTabLabel()}</h1>
         </header>
         
+        {user?.role === 'admin' && <PublishReminder />}
+
         {group && (
           <div role="tablist" aria-label={TAB_GROUPS[group].label} className="flex flex-wrap gap-2 mb-6">
             {TAB_GROUPS[group].tabs.map(([key, label]) => (

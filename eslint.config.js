@@ -13,6 +13,7 @@ export default [
       globals: {
         ...globals.browser,
         ...globals.node,
+        __BUILD_TIME__: 'readonly',
         React: true,
         JSX: true
       },
