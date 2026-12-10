@@ -1,3 +1,4 @@
+import { cleanSummary, stripSummaryLabel, messageHeadline, messageDescription, aboutMessage } from '../lib/messageSeo';
 import useSermonPodcast from '../hooks/useSermonPodcast';
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -51,7 +52,7 @@ export default function MessageDetail() {
 
   const [tab, setTab] = useState('');
   const tabs = [
-    m?.description && { id: 'summary', label: 'Summary', value: m.description },
+    m?.description && { id: 'summary', label: 'Summary', value: stripSummaryLabel(m.description) },
     m?.discussion_questions && { id: 'questions', label: 'Discussion questions', value: m.discussion_questions },
     m?.notes && { id: 'transcript', label: 'Notes', value: m.notes },
   ].filter(Boolean);
@@ -67,14 +68,13 @@ export default function MessageDetail() {
   const podcast = useSermonPodcast(m);
   const video = m?.video_url || m?.yt;
   const vid = ytId(video);
-  const summary = plainText(m?.description).slice(0, 155);
-  const about = m ? `${m.title}, a message${m.speaker ? ` by ${m.speaker}` : ''}${m.series ? ` in the ${m.series} series` : ''} at Upper Room Fellowship.${summary ? ` ${summary}` : ''}`.slice(0, 300) : '';
-  usePageMeta(m ? m.title : 'Message', about || 'A message from Upper Room Fellowship in Columbiana, Ohio.', { image: vid ? ytThumb(vid) : undefined, type: 'video.other' });
+  const about = m ? messageDescription(m, SITE.name) : '';
+  usePageMeta(m ? messageHeadline(m) : 'Message', about || 'A message from Upper Room Fellowship in Columbiana, Ohio.', { image: vid ? ytThumb(vid) : undefined, type: 'video.other' });
   useJsonLd(m && vid ? {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: m.title,
-    description: plainText(m.description) || m.title,
+    description: cleanSummary(m.description) || m.title,
     uploadDate: uploadDateTime(m),
     thumbnailUrl: ytThumb(vid),
     embedUrl: ytEmbed(video),
@@ -140,6 +140,7 @@ export default function MessageDetail() {
                 ))}
               </div>
             )}
+            <p className="mt-10 text-[1rem] leading-relaxed text-black max-w-[65ch]">{aboutMessage(m, { siteName: SITE.name, categories: cats })}</p>
           </div>
 
           <aside className="space-y-6" aria-label="More about this message">

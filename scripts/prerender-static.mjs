@@ -27,6 +27,7 @@ try {
   const mod = await import(pathToFileURL(path.join(TMP, 'entry-server.js')).href);
   const { SEO, SEO_ROUTES, schemaFor, NAV, SITE, utils, parseCategories, plainText } = mod;
   const { messagePath, seriesPath, formatDate, ytId, ytThumb, ytEmbed, groupSeries } = utils;
+  const { cleanSummary, stripSummaryLabel, messageHeadline, messageDescription, aboutMessage } = mod.messageSeo;
 
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ld = (list) => list.map(d => `<script type="application/ld+json" data-page-schema="true">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n');
@@ -141,14 +142,14 @@ try {
   for (const m of messages) {
     const route = messagePath(m);
     const vid = ytId(m.video_url || m.yt);
-    const summary = plainText(m.description);
+    const summary = cleanSummary(m.description);
     const cats = parseCategories(m.topic);
-    const description = `${m.title}, a message${m.speaker ? ` by ${m.speaker}` : ''}${m.series ? ` in the ${m.series} series` : ''} at ${SITE.name}.${summary ? ` ${summary}` : ''}`.slice(0, 300);
+    const description = messageDescription(m, SITE.name);
     const schema = [crumbs([[SITE.name, '/'], ['Messages', '/messages'], [m.title, route]])];
     if (vid) schema.push({ '@context': 'https://schema.org', '@type': 'VideoObject', name: m.title, description: summary || m.title, uploadDate: utils.uploadDateTime(m), thumbnailUrl: ytThumb(vid), embedUrl: ytEmbed(m.video_url || m.yt), publisher: { '@type': 'Organization', name: SITE.name } });
     await write(route, page({
-      title: `${m.title} | ${SITE.shortName}`, description, route, image: vid ? ytThumb(vid) : undefined, type: 'video.other', schema,
-      body: chrome(`<article><p><a href="/messages">All messages</a></p><h1>${esc(m.title)}</h1><p>${esc(meta(m))}</p>${m.scripture ? `<p>Scripture: ${esc(m.scripture)}</p>` : ''}${m.series ? `<p>Series: <a href="${esc(seriesPath(m.series))}">${esc(m.series)}</a></p>` : ''}${cats.length ? `<p>Categories: ${esc(cats.join(', '))}</p>` : ''}${vid ? `<p><a href="https://www.youtube.com/watch?v=${esc(vid)}">Watch this message on YouTube</a></p>` : ''}${summary ? `<h2>Sermon summary</h2>${paragraphs(m.description)}` : ''}${m.discussion_questions ? `<h2>Discussion questions</h2>${paragraphs(m.discussion_questions)}` : ''}${m.notes ? `<h2>Notes</h2>${paragraphs(m.notes)}` : ''}</article>`),
+      title: `${messageHeadline(m)} | ${SITE.shortName}`, description, route, image: vid ? ytThumb(vid) : undefined, type: 'video.other', schema,
+      body: chrome(`<article><p><a href="/messages">All messages</a></p><h1>${esc(m.title)}</h1><p>${esc(meta(m))}</p>${m.scripture ? `<p>Scripture: ${esc(m.scripture)}</p>` : ''}${m.series ? `<p>Series: <a href="${esc(seriesPath(m.series))}">${esc(m.series)}</a></p>` : ''}${cats.length ? `<p>Categories: ${esc(cats.join(', '))}</p>` : ''}${vid ? `<p><a href="https://www.youtube.com/watch?v=${esc(vid)}">Watch this message on YouTube</a></p>` : ''}${summary ? `<h2>Sermon summary</h2>${paragraphs(stripSummaryLabel(m.description))}` : ''}${m.discussion_questions ? `<h2>Discussion questions</h2>${paragraphs(m.discussion_questions)}` : ''}${m.notes ? `<h2>Notes</h2>${paragraphs(m.notes)}` : ''}<p>${esc(aboutMessage(m, { siteName: SITE.name, categories: cats }))}</p></article>`),
     }));
     saved += 1;
   }
