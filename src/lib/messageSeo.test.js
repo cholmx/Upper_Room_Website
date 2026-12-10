@@ -54,3 +54,11 @@ describe('the sentence about a message', () => {
     expect(aboutMessage({ title: 'Joy' }, { siteName: 'Upper Room Fellowship' })).toBe('Joy is a message at Upper Room Fellowship in Columbiana, Ohio.');
   });
 });
+
+import { aboutSeries as _aboutSeries } from './messageSeo';
+describe('aboutSeries', () => {
+  it('describes count, dates, speakers and titles', () => {
+    const t = _aboutSeries('Pursuit', [{ title: 'A', date: '2026-01-04', speaker: 'Chris' }, { title: 'B', date: '2026-02-01', speaker: 'Chris' }], { siteName: 'URF' });
+    expect(t).toBe('The Pursuit series at URF in Columbiana, Ohio has 2 messages, given from January 2026 to February 2026, taught by Chris. The messages are A and B.');
+  });
+});

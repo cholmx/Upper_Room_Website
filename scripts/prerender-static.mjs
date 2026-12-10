@@ -27,7 +27,7 @@ try {
   const mod = await import(pathToFileURL(path.join(TMP, 'entry-server.js')).href);
   const { SEO, SEO_ROUTES, schemaFor, NAV, SITE, utils, parseCategories, plainText } = mod;
   const { messagePath, seriesPath, formatDate, ytId, ytThumb, ytEmbed, groupSeries } = utils;
-  const { cleanSummary, stripSummaryLabel, messageHeadline, messageDescription, aboutMessage } = mod.messageSeo;
+  const { cleanSummary, stripSummaryLabel, messageHeadline, messageDescription, aboutMessage, aboutSeries, seriesDescription } = mod.messageSeo;
 
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const ld = (list) => list.map(d => `<script type="application/ld+json" data-page-schema="true">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`).join('\n');
@@ -132,9 +132,9 @@ try {
     const route = seriesPath(s.name);
     const items = messages.filter(m => (m.series || '').trim() === s.name);
     await write(route, page({
-      title: `${s.name} message series | ${SITE.shortName}`, description: `Messages from the ${s.name} series at ${SITE.name} in Columbiana, Ohio.`, route,
+      title: `${s.name} message series | ${SITE.shortName}`, description: seriesDescription(s.name, items, SITE.name), route,
       schema: [crumbs([[SITE.name, '/'], ['Messages', '/messages'], [s.name, route]])],
-      body: chrome(`<h1>${esc(s.name)}</h1><p>${s.count} ${s.count === 1 ? 'message' : 'messages'}.</p>${list(items)}`),
+      body: chrome(`<h1>${esc(s.name)}</h1><p>${esc(aboutSeries(s.name, items, { siteName: SITE.name }))}</p>${list(items)}`),
     }));
     saved += 1;
   }

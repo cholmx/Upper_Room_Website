@@ -54,3 +54,26 @@ export function aboutMessage(message, { siteName, place = 'Columbiana, Ohio', ca
   if (list.length) text += ` It touches on ${list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0]}.`;
   return text;
 }
+
+const joinList = (list) => (list.length > 1 ? `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}` : list[0] || '');
+const monthYear = (d) => (d ? new Date(`${String(d).slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '');
+
+// A plain paragraph for a series page: how many messages, when, who spoke and what the titles are.
+export function aboutSeries(name, items, { siteName, place = 'Columbiana, Ohio' } = {}) {
+  const list = (items || []).filter(Boolean);
+  const dates = list.map(m => String(m.date || '').slice(0, 10)).filter(Boolean).sort();
+  const first = monthYear(dates[0]);
+  const last = monthYear(dates[dates.length - 1]);
+  const speakers = [...new Set(list.map(m => String(m.speaker || '').trim()).filter(Boolean))].slice(0, 3);
+  const label = theSeries(name).replace(/^the/, 'The');
+  const count = `${list.length} ${list.length === 1 ? 'message' : 'messages'}`;
+  let text = `${label} series at ${siteName} in ${place} has ${count}`;
+  if (first) text += first === last ? `, given in ${first}` : `, given from ${first} to ${last}`;
+  if (speakers.length) text += `, taught by ${joinList(speakers)}`;
+  text += '.';
+  const titles = list.slice(0, 5).map(m => String(m.title || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (titles.length) text += ` ${list.length > titles.length ? 'Messages include' : 'The messages are'} ${joinList(titles)}.`;
+  return text;
+}
+
+export const seriesDescription = (name, items, siteName) => cut(aboutSeries(name, items, { siteName }), 158);

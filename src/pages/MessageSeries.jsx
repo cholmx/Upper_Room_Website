@@ -2,8 +2,10 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import usePageMeta from '../hooks/usePageMeta';
 import useFetch from '../hooks/useFetch';
-import { dateRangeLabel, formatDate, groupSeries, isLive, messagePath, newestFirst, slugify, ytId } from '../utils';
+import { formatDate, groupSeries, isLive, messagePath, newestFirst, slugify, ytId } from '../utils';
 import { plainText } from '../lib/markdown';
+import { aboutSeries, seriesDescription } from '../lib/messageSeo';
+import { SITE } from '../config';
 import { Btn, Section, SectionHeader, PageHeader } from '../components/ui';
 import LiteYouTube from '../components/LiteYouTube';
 import MessageCard from '../components/MessageCard';
@@ -19,7 +21,7 @@ export default function MessageSeries() {
   useEffect(() => {
     try { setLastSeen(localStorage.getItem(`urf-series-${slug}`)); } catch { /* storage unavailable */ }
   }, [slug]);
-  usePageMeta(info ? `${info.name} message series` : 'Message series', info ? `Messages from the ${info.name} series at Upper Room Fellowship in Columbiana, Ohio.` : 'Message series from Upper Room Fellowship.');
+  usePageMeta(info ? `${info.name} message series` : 'Message series', info ? seriesDescription(info.name, items, SITE.name) : 'Message series from Upper Room Fellowship.');
 
   if (loading) return <Section><CardSkeletons count={3} /></Section>;
   if (error) return <Section><ErrorState message={error} onRetry={reload} /></Section>;
@@ -30,7 +32,6 @@ export default function MessageSeries() {
   const chrono = [...items].reverse();
   const seenIdx = lastSeen ? chrono.findIndex(m => String(m.id) === lastSeen) : -1;
   const next = seenIdx >= 0 ? chrono[seenIdx + 1] : null;
-  const range = dateRangeLabel(info.first, info.last);
 
   return (
     <>
@@ -38,7 +39,7 @@ export default function MessageSeries() {
         kicker="Message series"
         title={info.name}
         image={info.image}
-        intro={`${info.count} ${info.count === 1 ? 'message' : 'messages'}${range ? `, ${range}` : ''}.`}
+        intro={aboutSeries(info.name, items, { siteName: SITE.name })}
       >
         <Link to="/messages" className="underline underline-offset-4 font-semibold min-h-[44px] inline-flex items-center">All messages</Link>
       </PageHeader>
