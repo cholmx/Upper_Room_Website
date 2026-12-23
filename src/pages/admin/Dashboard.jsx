@@ -9,6 +9,7 @@ import WelcomeList from './WelcomeList';
 import WeeklyEmail from './WeeklyEmail';
 import TeamManager from './TeamManager';
 import PublishReminder from './PublishReminder';
+import Overview from './Overview';
 import FormSubmissionsManager from './FormSubmissionsManager';
 import { useAuth } from '../../auth';
 import useNoIndex from '../../hooks/useNoIndex';
@@ -302,17 +303,19 @@ const TAB_GROUPS = {
 const groupFor = (key) => Object.keys(TAB_GROUPS).find(g => TAB_GROUPS[g].tabs.some(([k]) => k === key));
 
 // What an editor can open. Admins can open everything. The database enforces the same limits.
-const EDITOR_TABS = ['forms', 'welcomeList', 'welcomeSteps', 'weeklyEmail', 'posts'];
+const EDITOR_TABS = ['overview', 'forms', 'welcomeList', 'welcomeSteps', 'weeklyEmail', 'posts'];
 
 const ContentStudio = () => {
   useNoIndex();
   const { user, logout } = useAuth();
-  const [activeTab, setActiveTab] = useState('forms');
+  const [activeTab, setActiveTab] = useState('overview');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   const renderContent = () => {
     if (user?.role !== 'admin' && !EDITOR_TABS.includes(activeTab)) return null;
     switch (activeTab) {
+      case 'overview':
+        return <Overview go={setActiveTab} />;
       case 'team':
         return <TeamManager />;
       case 'forms':
@@ -334,6 +337,9 @@ const ContentStudio = () => {
 
   const isAdmin = user?.role === 'admin';
   const ALL_TABS = {
+    'Start': [
+      { key: 'overview', label: 'Overview', icon: FiLayout },
+    ],
     'Inbox': [
       { key: 'forms', label: 'Form Submissions', icon: FiMail },
       { key: 'welcomeList', label: 'Welcome', icon: FiUsers },
@@ -436,7 +442,7 @@ const ContentStudio = () => {
           <h1 className="text-3xl font-bold">{getTabLabel()}</h1>
         </header>
         
-        {user?.role === 'admin' && <PublishReminder />}
+        {user?.role === 'admin' && activeTab !== 'overview' && <PublishReminder />}
 
         {group && (
           <div role="tablist" aria-label={TAB_GROUPS[group].label} className="flex flex-wrap gap-2 mb-6">
