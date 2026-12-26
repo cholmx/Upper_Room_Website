@@ -3,7 +3,8 @@ import useFetch from '../hooks/useFetch';
 import { activeAlerts, alertKey } from '../lib/alerts';
 import { safeUrl } from '../utils';
 import SafeIcon from '../common/SafeIcon';
-import { FiX } from 'react-icons/fi';
+import { FiX, FiChevronDown } from 'react-icons/fi';
+import RichText from './RichText';
 
 const KEY = 'urf_alerts_dismissed';
 
@@ -15,6 +16,7 @@ function readDismissed() {
 export default function AnnouncementBar() {
   const { data } = useFetch('read/site_alerts_church?sort=sort_order_num:asc');
   const [dismissed, setDismissed] = useState([]);
+  const [openId, setOpenId] = useState(null);
   useEffect(() => setDismissed(readDismissed()), []);
   const bars = useMemo(() => activeAlerts(data).filter(a => !dismissed.includes(alertKey(a))), [data, dismissed]);
 
@@ -32,15 +34,25 @@ export default function AnnouncementBar() {
         const href = a.link_url ? (/^\//.test(a.link_url) ? a.link_url : safeUrl(a.link_url)) : '';
         return (
           <div key={a.id} className="bg-[#F9AB55] text-[#1C2A2B]">
-            <div className="max-w-[1312px] mx-auto px-9 md:px-14 py-2.5 flex items-center justify-between gap-4">
+            <div className="max-w-[1312px] mx-auto px-9 md:px-14 py-2.5 flex items-center justify-between gap-2">
               <p className="flex-grow text-center sm:text-left font-display font-bold text-[0.9rem] leading-snug">
                 {a.message}
                 {href && <> <a href={href} className="underline underline-offset-4 font-bold">{a.link_label || 'Learn more'}</a></>}
               </p>
+              {a.details && (
+                <button type="button" onClick={() => setOpenId(id => (id === a.id ? null : a.id))} aria-expanded={openId === a.id} aria-controls={`alert-details-${a.id}`} aria-label={openId === a.id ? 'Show less' : 'Show more'} className="inline-flex items-center justify-center w-10 h-10 rounded hover:bg-[#1C2A2B]/10">
+                  <SafeIcon icon={FiChevronDown} className={`text-xl transition-transform ${openId === a.id ? 'rotate-180' : ''}`} />
+                </button>
+              )}
               <button type="button" onClick={() => close(a)} aria-label="Dismiss notification" className="inline-flex items-center justify-center w-10 h-10 -mr-2 rounded hover:bg-[#1C2A2B]/10">
                 <SafeIcon icon={FiX} />
               </button>
             </div>
+            {a.details && openId === a.id && (
+              <div id={`alert-details-${a.id}`} className="max-w-[1312px] mx-auto px-9 md:px-14 pb-5 pt-1">
+                <RichText value={a.details} className="text-[0.95rem] max-w-3xl" />
+              </div>
+            )}
           </div>
         );
       })}

@@ -110,6 +110,7 @@ const TAB_CONFIGS = {
     columns: ['message'],
     fields: [
       { name: 'message', label: 'Message (shown in a yellow bar at the top of every page, 240 characters at most)', type: 'text', required: true },
+      { name: 'details', label: 'More text (optional. An arrow on the bar opens this underneath. You can use links, bold and lists)', type: 'markdown' },
       { name: 'published', label: 'On', type: 'checkbox', defaultChecked: true, help: 'Show this bar on the site' },
       { name: 'publish_date', label: 'Start showing on (optional)', type: 'date' },
       { name: 'end_date', label: 'Stop showing after (optional)', type: 'date' },
