@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import SafeIcon from '../../common/SafeIcon';
-import { FiLayout, FiMic, FiCalendar, FiFileText, FiCamera, FiLogOut, FiMenu, FiX, FiMail, FiSettings, FiActivity, FiUsers, FiHeart, FiMessageSquare, FiExternalLink } from 'react-icons/fi';
+import { FiBell, FiLayout, FiMic, FiCalendar, FiFileText, FiCamera, FiLogOut, FiMenu, FiX, FiMail, FiSettings, FiActivity, FiUsers, FiHeart, FiMessageSquare, FiExternalLink } from 'react-icons/fi';
 import GenericManager from './GenericManager';
 import SettingsManager from './SettingsManager';
 import ActivityLog from './ActivityLog';
@@ -99,6 +99,22 @@ const TAB_CONFIGS = {
       { name: 'status', label: 'Open or full', type: 'select', options: [{ value: 'open', label: 'Open' }, { value: 'full', label: 'Full' }] },
       { name: 'description', label: 'Short description', type: 'textarea' },
       { name: 'published', label: 'Published', type: 'checkbox', defaultChecked: true, help: 'Visible on the website' }
+    ]
+  },
+  alerts: {
+    table: 'site_alerts_church',
+    title: 'Notification Bars',
+    titleField: 'message',
+    sortField: 'sort_order_num',
+    toggleField: 'published',
+    columns: ['message'],
+    fields: [
+      { name: 'message', label: 'Message (shown in a yellow bar at the top of every page, 240 characters at most)', type: 'text', required: true },
+      { name: 'published', label: 'On', type: 'checkbox', defaultChecked: true, help: 'Show this bar on the site' },
+      { name: 'publish_date', label: 'Start showing on (optional)', type: 'date' },
+      { name: 'end_date', label: 'Stop showing after (optional)', type: 'date' },
+      { name: 'link_label', label: 'Link text (optional, for example Learn more)', type: 'text' },
+      { name: 'link_url', label: 'Link (a full web address, or a page such as /events)', type: 'text' },
     ]
   },
   spotlights: {
@@ -346,6 +362,7 @@ const ContentStudio = () => {
       { key: 'weeklyEmail', label: 'Weekly Email', icon: FiMail },
     ],
     'Site': [
+      { key: 'alerts', label: 'Notification Bars', icon: FiBell },
       { key: 'spotlights', label: 'Front Page Area', icon: FiLayout },
       { key: 'photos', label: 'Site Photos', icon: FiCamera },
       { key: 'pages', label: 'Custom Pages', icon: FiLayout },
