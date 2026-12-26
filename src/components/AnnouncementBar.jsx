@@ -34,8 +34,9 @@ export default function AnnouncementBar() {
         const href = a.link_url ? (/^\//.test(a.link_url) ? a.link_url : safeUrl(a.link_url)) : '';
         return (
           <div key={a.id} className="bg-[#F9AB55] text-[#1C2A2B]">
-            <div className="max-w-[1312px] mx-auto px-9 md:px-14 py-2.5 flex items-center justify-between gap-2">
-              <p className="flex-grow text-center sm:text-left font-display font-bold text-[0.9rem] leading-snug">
+            <div className="max-w-[1312px] mx-auto px-4 md:px-8 py-3 flex items-center justify-between gap-2">
+              <span aria-hidden="true" className={`shrink-0 ${a.details ? 'w-20' : 'w-10'}`} />
+              <p className="flex-grow text-center font-display font-bold text-[1.05rem] md:text-[1.25rem] leading-snug">
                 {a.message}
                 {href && <> <a href={href} className="underline underline-offset-4 font-bold">{a.link_label || 'Learn more'}</a></>}
               </p>
@@ -49,8 +50,8 @@ export default function AnnouncementBar() {
               </button>
             </div>
             {a.details && openId === a.id && (
-              <div id={`alert-details-${a.id}`} className="max-w-[1312px] mx-auto px-9 md:px-14 pb-5 pt-1">
-                <RichText value={a.details} className="text-[0.95rem] max-w-3xl" />
+              <div id={`alert-details-${a.id}`} className="max-w-3xl mx-auto px-6 pb-6 pt-1 text-left">
+                <RichText value={a.details} className="text-[1.05rem]" />
               </div>
             )}
           </div>
